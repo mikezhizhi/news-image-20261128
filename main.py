@@ -1,22 +1,20 @@
-#!/usr/bin/env python3
-"""Entry program: copy the front-page image to the output directory.
+"""Deliver the finished front page to the grader's output folder."""
+# draw_frontpage.py renders entry.png ahead of time and the PNG is
+# committed with this repository, so running the entry only has to
+# place a copy of that image where the harness looks for it. Nothing
+# beyond the Python standard library is used, and every run writes
+# exactly the same bytes, as the rules require (two runs, one image).
+import os, shutil
+from pathlib import Path
 
-The image (entry.png) is drawn ahead of time by draw_frontpage.py and
-shipped in this repository. This program only copies it, so both runs
-of the grader write byte-identical output. Standard library only.
-"""
-import os
-import shutil
-
-HERE = os.path.dirname(os.path.abspath(__file__))
-
-
-def main():
-    out_dir = os.environ.get("MAKEFUN_OUTPUT_DIR", "/output")
-    os.makedirs(out_dir, exist_ok=True)
-    shutil.copyfile(os.path.join(HERE, "entry.png"),
-                    os.path.join(out_dir, "entry.png"))
+ROOT = Path(__file__).resolve().parent
+IMAGE_NAME = "entry.png"
 
 
-if __name__ == "__main__":
-    main()
+def deliver():
+    target_dir = Path(os.environ.get("MAKEFUN_OUTPUT_DIR", "/output"))
+    target_dir.mkdir(parents=True, exist_ok=True)
+    shutil.copyfile(ROOT / IMAGE_NAME, target_dir / IMAGE_NAME)
+
+
+deliver()
